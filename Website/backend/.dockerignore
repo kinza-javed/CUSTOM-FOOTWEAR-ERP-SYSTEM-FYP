@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.dev_secret_key
+db.sqlite3
+media/
+staticfiles/
+tests/
+.pytest_cache/
+.ruff_cache/
+.coverage

@@ -1,0 +1,32 @@
+# Smoke test of the installed Android app on an emulator (run by CI, job "android").
+# Needs the API on the host with demo data and the E2E_EMAIL / E2E_PASSWORD account.
+appId: pk.edu.au.footwearerp
+env:
+  EMAIL: ${E2E_EMAIL}
+  PASSWORD: ${E2E_PASSWORD}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Sign in"
+    timeout: 60000
+- tapOn: "Email"
+- inputText: ${EMAIL}
+- tapOn: "Password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: "Sign in"
+    enabled: true
+- extendedWaitUntil:
+    visible: "Production"
+    timeout: 30000
+- tapOn: "Production"
+- assertVisible: "Log production"
+- tapOn: "Inventory"
+- tapOn: "Sales"
+- assertVisible: "New invoice"
+- tapOn: "More"
+- tapOn: "Profit & loss"
+- assertVisible: ".*Revenue.*"
+- takeScreenshot: android-profit-and-loss

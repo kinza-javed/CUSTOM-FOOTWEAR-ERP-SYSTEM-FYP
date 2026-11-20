@@ -1,0 +1,9 @@
+# Test-only override for running the end-to-end suites against the Docker stack:
+#   docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build
+# It raises the sign-in rate limit (the suites sign in many times a minute) and allows the
+# Expo web preview origin used by the mobile end-to-end tests. Never use it in production.
+services:
+  backend:
+    environment:
+      THROTTLE_LOGIN: 120/minute
+      CORS_ALLOWED_ORIGINS: http://localhost,http://127.0.0.1:8081,http://localhost:8081
