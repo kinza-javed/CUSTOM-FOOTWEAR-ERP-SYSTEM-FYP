@@ -28,3 +28,17 @@
 ## Reporting a vulnerability
 
 Please contact the project team privately instead of opening a public issue.
+
+## Dependency advisories
+
+`pip-audit` (API) and `npm audit` (web app) report no known vulnerabilities. The mobile project reports no high
+or critical advisories; CI fails if one appears. Two moderate advisories remain in development and build tooling:
+
+| Package | Advisory | Where it is used | Why it does not affect the app |
+|---|---|---|---|
+| glob 10–13 | [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) — AbortSignal timeout can be bypassed | Jest (test runner, coverage) | Runs only on developer/CI machines over the project's own files; not shipped in the app |
+| minimatch 7–11.0.0 | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) — slow matching of crafted patterns | Jest and Expo's build fingerprinting | Patterns come only from the project's configuration, never from users; not shipped in the app |
+
+Both are fixed only in major versions that Jest 30 and Expo SDK 58 do not support yet; forcing them breaks
+`npm ci`. Upgrade when Jest/Expo adopt the fixed versions.
+

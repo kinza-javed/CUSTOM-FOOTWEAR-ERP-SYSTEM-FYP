@@ -54,7 +54,7 @@ Run date: 19 November 2026. Generated from the JUnit results of the final run.
 | Web dependency audit | `npm audit` | 0 vulnerabilities |
 | Web production build | `next build` | Success, 17 routes |
 | Mobile lint / types | ESLint (expo), `tsc --noEmit` | No issues |
-| Mobile dependency audit | `npm audit` | 0 vulnerabilities |
+| Mobile dependency audit | `npm audit --audit-level=high` | 0 high/critical; 2 moderate advisories in test/build tooling only (see SECURITY.md) |
 | Android bundle | `expo export --platform android` | Success (Hermes bytecode bundle) |
 | Mobile web export | `expo export --platform web` | Success |
 | API tests on PostgreSQL | `TEST_DATABASE_URL=postgres://… pytest` | 203 passed |
