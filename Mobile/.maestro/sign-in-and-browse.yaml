@@ -22,11 +22,22 @@ env:
     visible: "Production"
     timeout: 30000
 - tapOn: "Production"
-- assertVisible: "Log production"
+- extendedWaitUntil:
+    visible: "Log production"
+    timeout: 30000
 - tapOn: "Inventory"
+- waitForAnimationToEnd
 - tapOn: "Sales"
-- assertVisible: "New invoice"
+- extendedWaitUntil:
+    visible: "New invoice"
+    timeout: 30000
 - tapOn: "More"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Profit & loss"
+    timeout: 30000
 - tapOn: "Profit & loss"
-- assertVisible: ".*Revenue.*"
+- extendedWaitUntil:
+    visible: ".*Revenue.*"
+    timeout: 30000
 - takeScreenshot: android-profit-and-loss
