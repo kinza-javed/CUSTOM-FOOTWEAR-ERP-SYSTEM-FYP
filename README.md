@@ -104,12 +104,12 @@ Details: [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Testing
 
-306 automated test cases, all passing (final run 19 Nov 2026). The API and end-to-end suites were repeated on
-PostgreSQL 16 and through the production Docker stack (nginx + gunicorn + PostgreSQL): 581 executions, 0 failures.
+312 automated test cases, all passing (final run 25 Nov 2026). The API and end-to-end suites were repeated on
+PostgreSQL 16 and through the production Docker stack (nginx + gunicorn + PostgreSQL): 593 executions, 0 failures.
 
 | Suite | Tool | Tests |
 |---|---|---|
-| API unit & integration | pytest | 106 |
+| API unit & integration | pytest | 112 |
 | API contract (every web/mobile endpoint exists) | pytest | 97 |
 | Web unit | Vitest | 28 |
 | Web end-to-end | Playwright | 29 |

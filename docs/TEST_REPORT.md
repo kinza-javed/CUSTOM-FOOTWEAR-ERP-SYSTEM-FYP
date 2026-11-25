@@ -1,31 +1,31 @@
 # Test Report — Custom Footwear ERP System
 
-Run date: 19 November 2026. Generated from the JUnit results of the final run.
+Run date: 25 November 2026. Generated from the JUnit results of the final run.
 
 ## 1. Summary
 
-**306 distinct test cases — 306 passed, 0 failed, 0 skipped.** Repeated on PostgreSQL 16 and through the Docker stack: **581 executions, all passing.** All static checks, security audits and builds passed.
+**312 distinct test cases — 312 passed, 0 failed, 0 skipped.** Repeated on PostgreSQL 16 and through the Docker stack: **593 executions, all passing.** All static checks, security audits and builds passed.
 
 | Suite | Tool | Test cases | Result |
 |---|---|---|---|
-| Backend API unit & integration | pytest | 106 | All pass |
+| Backend API unit & integration | pytest | 112 | All pass |
 | API contract (web & mobile endpoints) | pytest | 97 | All pass |
 | Web unit | Vitest | 28 | All pass |
 | Web end-to-end | Playwright (Chromium) | 29 | All pass |
 | Mobile unit | Jest (jest-expo) | 39 | All pass |
 | Mobile end-to-end | Playwright (Pixel 7) | 7 | All pass |
-| **Total** |  | **306** | **All pass** |
+| **Total** |  | **312** | **All pass** |
 
 ### Runs per environment
 
 | Suite | SQLite / local servers | PostgreSQL 16 / local servers | Docker stack (nginx + gunicorn + PostgreSQL) |
 |---|---|---|---|
-| API (pytest) | 203/203 pass | 203/203 pass | — (API served by the same code) |
+| API (pytest) | 209/209 pass | 209/209 pass | — (API served by the same code) |
 | Web unit (Vitest) | 28/28 pass | — (no database) | — |
 | Mobile unit (Jest) | 39/39 pass | — (no database) | — |
 | Web end-to-end | 29/29 pass | 29/29 pass | 29/29 pass |
 | Mobile end-to-end | 7/7 pass | 7/7 pass | 7/7 pass |
-| **Executions** | 306 | 239 | 36 |
+| **Executions** | 312 | 245 | 36 |
 
 ## 2. Test environment
 
@@ -57,7 +57,7 @@ Run date: 19 November 2026. Generated from the JUnit results of the final run.
 | Mobile dependency audit | `npm audit --audit-level=high` | 0 high/critical; 2 moderate advisories in test/build tooling only (see SECURITY.md) |
 | Android bundle | `expo export --platform android` | Success (Hermes bytecode bundle) |
 | Mobile web export | `expo export --platform web` | Success |
-| API tests on PostgreSQL | `TEST_DATABASE_URL=postgres://… pytest` | 203 passed |
+| API tests on PostgreSQL | `TEST_DATABASE_URL=postgres://… pytest` | 209 passed |
 | Docker images | `docker compose build` (backend, frontend) | Built |
 | Docker stack | `docker compose up --wait` (db, backend, frontend, nginx) | All services healthy |
 | Production deployment check | `check --deploy --fail-level WARNING` inside the container with `DJANGO_HTTPS=True` | No issues |
@@ -196,6 +196,17 @@ Run date: 19 November 2026. Generated from the JUnit results of the final run.
 | TC-REP-17 | Market insights are owner entered | Pass |
 | TC-REP-18 | Dashboard stats | Pass |
 | TC-REP-19 | Company settings update is audited | Pass |
+
+### Demo data loader — `tests/test_seed_demo.py` (6)
+
+| ID | Test case | Result |
+|---|---|---|
+| TC-SEED-01 | Seed demo runs on any date [today0] | Pass |
+| TC-SEED-02 | Seed demo runs on any date [today1] | Pass |
+| TC-SEED-03 | Seed demo runs on any date [today2] | Pass |
+| TC-SEED-04 | Seed demo runs on any date [today3] | Pass |
+| TC-SEED-05 | Seed demo runs on any date [today4] | Pass |
+| TC-SEED-06 | Seed demo runs on any date [today5] | Pass |
 
 ### Coverage
 

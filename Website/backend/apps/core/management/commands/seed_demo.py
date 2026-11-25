@@ -9,7 +9,7 @@ command refuses to run when DEBUG is off unless --allow-production is given,
 and it never creates login accounts.
 """
 import random
-from datetime import timedelta
+from datetime import date, timedelta
 from decimal import Decimal
 
 from django.conf import settings
@@ -113,7 +113,9 @@ class Command(BaseCommand):
 
         # Production → PK stock, shipments → transit/KSA, invoices → buyers, over eight months.
         for month in range(8):
-            day = start + timedelta(days=30 * month + 2)
+            # One entry per calendar month (salary is unique per month), on the 3rd.
+            year, month_index = divmod(start.month - 1 + month, 12)
+            day = date(start.year + year, month_index + 1, 3)
             SupplierPurchase.objects.create(supplier=supplier, purchase_date=day, description="PU leather",
                                             raw_material=leather, quantity=Decimal("400"),
                                             amount=Decimal("56000"), recorded_by=user)
