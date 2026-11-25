@@ -45,3 +45,7 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# Windows setup scripts: local output
+windows-setup/LOGIN.txt
+windows-setup/*-log.txt

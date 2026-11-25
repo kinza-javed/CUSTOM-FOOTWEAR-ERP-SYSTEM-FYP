@@ -37,6 +37,7 @@ live in notebooks and WhatsApp messages. This ERP replaces them with one system:
 │   └── .env.example        Production environment template
 ├── Mobile/                 Expo / React Native app             → Mobile/README.md
 ├── docs/                   SRS, scope, final report, architecture, API, deployment, testing, user guide
+├── windows-setup/          Double-click setup and start scripts for Windows
 └── .github/workflows/      Continuous integration (tests on SQLite + PostgreSQL, Docker stack, Android APK + emulator)
 ```
 
@@ -51,6 +52,11 @@ live in notebooks and WhatsApp messages. This ERP replaces them with one system:
 | Documents | ReportLab (PDF), openpyxl (Excel) |
 | Delivery | Docker, docker compose, nginx, Gunicorn, GitHub Actions |
 | Quality | pytest, Vitest, Jest, Playwright, Ruff, ESLint, TypeScript strict, pip-audit / npm audit |
+
+## Quick start on Windows (double-click)
+
+Install Python 3.12, Node.js 22+ and Git, clone the repository, then double-click
+`windows-setup\setup.cmd` once and `windows-setup\start-erp.cmd` to run. Details: [windows-setup/README.md](windows-setup/README.md).
 
 ## Quick start (development)
 
